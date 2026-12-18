@@ -7,22 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
   <style>
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: #0D0D0D;
       color: #F0F0F0;
       font-family: 'Inter', sans-serif;
       text-align: center;
-    }
-        html {
-      scroll-behavior: smooth;
-    }
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
     }
     body::before {
       content: "";
@@ -31,11 +22,46 @@
       background: radial-gradient(circle at 50% 40%, rgba(168, 85, 247, 0.18), transparent 60%);
       z-index: -1;
     }
-    img {
+    h2, h3 { font-family: 'Montserrat', sans-serif; }
+
+    /* ---------- Экран 1: Hero ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 0;
+    }
+    .orbit {
+      position: relative;
+      width: min(80vw, 520px);
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring { position: absolute; inset: 0; }
+    .dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      margin: -3px 0 0 -3px;
+      border-radius: 50%;
+      background: #A855F7;
+      box-shadow: 0 0 10px 2px rgba(168, 85, 247, 0.8);
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+    .logo {
+      position: relative;
+      width: 72%;
       display: block;
-      margin: 40px auto 20px;
-      width: 90%;
-      max-width: 600px;
     }
     .buttons {
       display: flex;
@@ -45,24 +71,28 @@
       margin-top: 30px;
     }
     .btn {
+      display: inline-block;
       font-weight: bold;
       font-family: 'Montserrat', sans-serif;
       text-transform: uppercase;
       text-decoration: none;
       padding: 16px 32px;
       border-radius: 4px;
+      transition: box-shadow 0.3s, border-color 0.3s;
     }
     .btn-fill {
       background: #6E00FF;
       color: #FFFFFF;
       box-shadow: 0 0 20px #A855F7;
     }
+    .btn-fill:hover { box-shadow: 0 0 35px #A855F7; }
     .btn-outline {
       border: 1px solid #F0F0F0;
       color: #F0F0F0;
     }
+    .btn-outline:hover { border-color: #A855F7; }
     .lang {
-      margin-top: 60px;
+      margin-top: 50px;
       font-size: 14px;
       letter-spacing: 2px;
       color: #A3A3A3;
@@ -72,15 +102,11 @@
       text-decoration: none;
       margin: 0 8px;
     }
-    .lang a.active {
-      color: #A855F7;
-    }
-        .catalog {
-      padding: 100px 6vw;
-      text-align: center;
-    }
-    .catalog h2 {
-      font-family: 'Montserrat', sans-serif;
+    .lang a.active { color: #A855F7; }
+
+    /* ---------- Экран 2: Каталог ---------- */
+    .catalog { padding: 100px 6vw; }
+    .catalog h2, .steps h2 {
       font-size: clamp(28px, 4vw, 44px);
       margin: 0 0 50px;
     }
@@ -102,96 +128,443 @@
       border-color: #A855F7;
       box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
     }
-    .card h3 {
-      font-family: 'Montserrat', sans-serif;
-      margin: 0 0 8px;
+    .card h3 { margin: 0 0 8px; }
+    .card p { margin: 0; color: #A3A3A3; }
+
+    /* ---------- Экран 3: Шаги ---------- */
+    .steps { padding: 100px 6vw; background: #0A0A0A; }
+    .steps h2 { margin-bottom: 60px; }
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 1000px;
+      margin: 0 auto;
     }
-    .card p {
-      margin: 0;
+    .step { padding: 0 30px; }
+    .step + .step { border-left: 1px solid rgba(240, 240, 240, 0.1); }
+    .step svg { width: 56px; height: 56px; margin-bottom: 20px; }
+    .step h3 { margin: 0 0 10px; }
+    .step p { margin: 0; color: #A3A3A3; }
+
+    /* ---------- Экран 4: О нас ---------- */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 100px 6vw;
+    }
+    .about-visual {
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      border: 1px solid rgba(240, 240, 240, 0.1);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(168, 85, 247, 0.45), transparent 55%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 60px),
+        #121214;
+    }
+    .about-text { text-align: left; }
+    .about-text h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      margin: 0 0 20px;
+    }
+    .about-text p { color: #A3A3A3; max-width: 45ch; margin: 0 0 30px; }
+
+    /* ---------- Карточка постоянного клиента ---------- */
+    .loyalty { padding: 80px 6vw; background: #0A0A0A; }
+    .loyalty h2 { font-size: clamp(24px, 3vw, 34px); margin: 0 0 40px; }
+    .loyalty-card {
+      position: relative;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 30px 30px 24px 40px;
+      border-radius: 14px;
+      border: 1px solid rgba(240, 240, 240, 0.1);
+      background: linear-gradient(160deg, #161518, #0B0B0D);
+      overflow: hidden;
+      text-align: left;
+    }
+    .loyalty-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+      background: linear-gradient(180deg, #6E00FF, #A855F7);
+      box-shadow: 0 0 18px #A855F7;
+    }
+    .card-logo { width: 130px; display: block; margin-bottom: 24px; }
+    .stamps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stamp {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px dashed rgba(240, 240, 240, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stamp.filled {
+      border: 1px solid #A855F7;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
+    }
+    .stamp.filled::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: #A855F7;
+      border-radius: 0 50% 50% 50%;
+      transform: rotate(45deg);
+    }
+    .card-slogan { margin: 0; font-size: 13px; color: #A3A3A3; }
+
+    /* ---------- Экран 5: Приложение ---------- */
+    .app {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 100px 6vw;
+    }
+    .phone {
+      width: 220px;
+      height: 420px;
+      margin: 0 auto;
+      border: 2px solid #2A2A2E;
+      border-radius: 32px;
+      background: #0B0B0D;
+      box-shadow: 0 0 50px rgba(168, 85, 247, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+    }
+    .phone img { width: 70%; }
+    .phone-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      text-transform: uppercase;
+      background: #6E00FF;
+      color: #FFFFFF;
+      padding: 10px 22px;
+      border-radius: 20px;
+      box-shadow: 0 0 16px #A855F7;
+    }
+    .app-text { text-align: left; }
+    .app-text h2 { font-size: clamp(28px, 4vw, 44px); margin: 0 0 20px; }
+    .app-text p { color: #A3A3A3; max-width: 45ch; margin: 0 0 30px; }
+    .badges { display: flex; gap: 14px; flex-wrap: wrap; }
+    .badge {
+      border: 1px solid rgba(240, 240, 240, 0.4);
+      border-radius: 8px;
+      padding: 10px 20px;
+      text-align: left;
+    }
+    .badge small { display: block; font-size: 10px; color: #A3A3A3; }
+    .badge strong { font-family: 'Montserrat', sans-serif; font-size: 15px; }
+
+    /* ---------- Подвал ---------- */
+    footer {
+      background: #0A0A0A;
+      border-top: 1px solid rgba(240, 240, 240, 0.08);
+      padding: 50px 6vw 30px;
+    }
+    .foot-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+      max-width: 1000px;
+      margin: 0 auto 40px;
+      text-align: left;
+    }
+    .foot-logo { width: 130px; display: block; margin-bottom: 12px; }
+    .foot-top p { margin: 0; max-width: 28ch; font-size: 13px; color: #A3A3A3; }
+    .foot-links a {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #F0F0F0;
+      text-decoration: none;
+    }
+    .foot-links a:hover { color: #A855F7; }
+    .foot-links h4 {
+      margin: 0 0 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
       color: #A3A3A3;
     }
-        @media (max-width: 800px) {
-      .grid {
-        grid-template-columns: repeat(2, 1fr);
+    .copy {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(240, 240, 240, 0.08);
+      font-size: 12px;
+      color: #A3A3A3;
+    }
+
+    /* ---------- Адаптивность ---------- */
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-row { grid-template-columns: 1fr; gap: 50px; }
+      .step + .step {
+        border-left: none;
+        border-top: 1px solid rgba(240, 240, 240, 0.1);
+        padding-top: 50px;
       }
+      .about, .app { grid-template-columns: 1fr; gap: 40px; }
+      .about-text, .app-text { text-align: center; }
+      .about-text p, .app-text p { margin: 0 auto 30px; }
+      .badges { justify-content: center; }
+      .foot-top { flex-direction: column; text-align: center; align-items: center; }
     }
     @media (max-width: 500px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-      .buttons {
-        flex-direction: column;
-        align-items: center;
-      }
+      .grid { grid-template-columns: 1fr; }
+      .buttons { flex-direction: column; align-items: center; }
     }
-    <section class="steps">
-  <h2>So einfach geht's</h2>
-  <div class="steps-row">
-    <div class="step">
-      <svg viewBox="0 0 48 48" fill="none" stroke="#A855F7" stroke-width="2"><path d="M19 4h10M20 4v7l-5 6v23a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V17l-5-6V4"/></svg>
-      <h3>Wählen</h3>
-      <p>Finde dein Bier aus aller Welt.</p>
-    </div>
-    <div class="step">
-      <svg viewBox="0 0 48 48" fill="none" stroke="#A855F7" stroke-width="2"><rect x="14" y="4" width="20" height="40" rx="3"/><circle cx="24" cy="38" r="1.4" fill="#A855F7"/></svg>
-      <h3>Bestellen</h3>
-      <p>In wenigen Klicks online bestellen.</p>
-    </div>
-    <div class="step">
-      <svg viewBox="0 0 48 48" fill="none" stroke="#A855F7" stroke-width="2"><path d="M14 6h20l-2 26a8 8 0 0 1-16 0L14 6Z"/><path d="M24 32v8M18 44h12"/></svg>
-      <h3>Genießen</h3>
-      <p>Abholen, liefern lassen, genießen.</p>
-    </div>
-  </div>
-</section>
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; opacity: 0.7; }
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
+
   <header class="hero">
-  <img src="logo.png" alt="ZAPFZONE">
-  <div class="buttons">
-    <a href="#katalog" class="btn btn-fill">Jetzt entdecken</a>
-    <a href="#lieferung" class="btn btn-outline">Lieferung &amp; Abholung</a>
-  </div>
-  <div class="lang">
-    <a href="#" class="active">DE</a>
-    <span>|</span>
-    <a href="#">UA</a>
-    <span>|</span>
-    <a href="#">EN</a>
-  </div>
+    <div class="orbit">
+      <div class="ring" id="ring"></div>
+      <img class="logo" src="logo.png" alt="ZAPFZONE">
+    </div>
+    <div class="buttons">
+      <a href="#katalog" class="btn btn-fill" data-i18n="hero_btn1">Jetzt entdecken</a>
+      <a href="#kontakt" class="btn btn-outline" data-i18n="hero_btn2">Lieferung &amp; Abholung</a>
+    </div>
+    <div class="lang">
+      <a href="#" data-lang="de" class="active">DE</a>
+      <span>|</span>
+      <a href="#" data-lang="ua">UA</a>
+      <span>|</span>
+      <a href="#" data-lang="en">EN</a>
+    </div>
   </header>
+
   <section class="catalog" id="katalog">
-  <h2>Die Welt des Bieres</h2>
-  <div class="grid">
-    <div class="card"><h3>Deutschland</h3><p>12 Sorten</p></div>
-    <div class="card"><h3>Ukraine</h3><p>9 Sorten</p></div>
-    <div class="card"><h3>Belgien</h3><p>7 Sorten</p></div>
-    <div class="card"><h3>Tschechien</h3><p>6 Sorten</p></div>
-    <div class="card"><h3>Japan</h3><p>4 Sorten</p></div>
-    <div class="card"><h3>Mexiko</h3><p>5 Sorten</p></div>
-  </div>
-  <a href="#" class="btn btn-outline">Alle Länder</a>
-</section>
+    <h2 data-i18n="catalog_title">Die Welt des Bieres</h2>
+    <div class="grid">
+      <div class="card"><h3 data-i18n="c_de">Deutschland</h3><p>12 <span data-i18n="sorten">Sorten</span></p></div>
+      <div class="card"><h3 data-i18n="c_ua">Ukraine</h3><p>9 <span data-i18n="sorten">Sorten</span></p></div>
+      <div class="card"><h3 data-i18n="c_be">Belgien</h3><p>7 <span data-i18n="sorten">Sorten</span></p></div>
+      <div class="card"><h3 data-i18n="c_cz">Tschechien</h3><p>6 <span data-i18n="sorten">Sorten</span></p></div>
+      <div class="card"><h3 data-i18n="c_jp">Japan</h3><p>4 <span data-i18n="sorten">Sorten</span></p></div>
+      <div class="card"><h3 data-i18n="c_mx">Mexiko</h3><p>5 <span data-i18n="sorten">Sorten</span></p></div>
+    </div>
+    <a href="#" class="btn btn-outline" data-i18n="catalog_all">Alle Länder</a>
+  </section>
+
   <section class="steps">
-  <h2>So einfach geht's</h2>
-  <div class="steps-row">
-    <div class="step">
-      <svg viewBox="0 0 48 48" fill="none" stroke="#A855F7" stroke-width="2"><path d="M19 4h10M20 4v7l-5 6v23a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V17l-5-6V4"/></svg>
-      <h3>Wählen</h3>
-      <p>Finde dein Bier aus aller Welt.</p>
+    <h2 data-i18n="steps_title">So einfach geht's</h2>
+    <div class="steps-row">
+      <div class="step">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#A855F7" stroke-width="2"><path d="M19 4h10M20 4v7l-5 6v23a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V17l-5-6V4"/></svg>
+        <h3 data-i18n="step1_t">Wählen</h3>
+        <p data-i18n="step1_p">Finde dein Bier aus aller Welt.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#A855F7" stroke-width="2"><rect x="14" y="4" width="20" height="40" rx="3"/><circle cx="24" cy="38" r="1.4" fill="#A855F7"/></svg>
+        <h3 data-i18n="step2_t">Bestellen</h3>
+        <p data-i18n="step2_p">In wenigen Klicks online bestellen.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#A855F7" stroke-width="2"><path d="M14 6h20l-2 26a8 8 0 0 1-16 0L14 6Z"/><path d="M24 32v8M18 44h12"/></svg>
+        <h3 data-i18n="step3_t">Genießen</h3>
+        <p data-i18n="step3_p">Abholen, liefern lassen, genießen.</p>
+      </div>
     </div>
-    <div class="step">
-      <svg viewBox="0 0 48 48" fill="none" stroke="#A855F7" stroke-width="2"><rect x="14" y="4" width="20" height="40" rx="3"/><circle cx="24" cy="38" r="1.4" fill="#A855F7"/></svg>
-      <h3>Bestellen</h3>
-      <p>In wenigen Klicks online bestellen.</p>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-visual"></div>
+    <div class="about-text">
+      <h2 data-i18n="about_title">Mehr als Bier</h2>
+      <p data-i18n="about_text">ZAPFZONE ist mehr als nur ein Laden. Es ist ein Treffpunkt. Ein Ort, an dem die Welt zusammenkommt — in deinem Glas.</p>
+      <a href="#" class="btn btn-outline" data-i18n="about_btn">Über uns</a>
     </div>
-    <div class="step">
-      <svg viewBox="0 0 48 48" fill="none" stroke="#A855F7" stroke-width="2"><path d="M14 6h20l-2 26a8 8 0 0 1-16 0L14 6Z"/><path d="M24 32v8M18 44h12"/></svg>
-      <h3>Genießen</h3>
-      <p>Abholen, liefern lassen, genießen.</p>
+  </section>
+
+  <section class="loyalty">
+    <h2 data-i18n="loyalty_title">Deine Stammkarte</h2>
+    <div class="loyalty-card">
+      <img class="card-logo" src="logo.png" alt="ZAPFZONE">
+      <div class="stamps">
+        <div class="stamp filled"></div>
+        <div class="stamp filled"></div>
+        <div class="stamp filled"></div>
+        <div class="stamp"></div>
+        <div class="stamp"></div>
+        <div class="stamp"></div>
+        <div class="stamp"></div>
+        <div class="stamp"></div>
+        <div class="stamp"></div>
+        <div class="stamp"></div>
+      </div>
+      <p class="card-slogan">Mitnehmen und genießen.</p>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="app">
+    <div class="phone">
+      <img src="logo.png" alt="ZAPFZONE App">
+      <div class="phone-btn" data-i18n="phone_btn">Bestellen</div>
+    </div>
+    <div class="app-text">
+      <h2 data-i18n="app_title">Deine ZAPFZONE. Immer dabei.</h2>
+      <p data-i18n="app_text">Lade die App herunter und bestelle dein Lieblingsbier mit einem Klick. Exklusive Angebote nur in der App.</p>
+      <div class="badges">
+        <div class="badge"><small data-i18n="app_soon">Bald auf</small><strong>App Store</strong></div>
+        <div class="badge"><small data-i18n="app_soon">Bald auf</small><strong>Google Play</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="kontakt">
+    <div class="foot-top">
+      <div>
+        <img class="foot-logo" src="logo.png" alt="ZAPFZONE">
+        <p data-i18n="foot_tag">Mitnehmen und genießen. Bier der Welt, mitten in Braunschweig.</p>
+      </div>
+      <div class="foot-links">
+        <h4 data-i18n="foot_menu">Menü</h4>
+        <a href="#katalog" data-i18n="foot_shop">Shop</a>
+        <a href="#about" data-i18n="about_btn">Über uns</a>
+        <a href="#kontakt" data-i18n="foot_contact">Kontakt</a>
+      </div>
+      <div class="foot-links">
+        <h4 data-i18n="foot_legal">Rechtliches</h4>
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+      </div>
+      <div class="foot-links">
+        <h4 data-i18n="foot_contact">Kontakt</h4>
+        <a href="mailto:info@zapfzone.de">info@zapfzone.de</a>
+        <a href="#">Instagram</a>
+        <a href="#">Telegram</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 ZAPFZONE — Braunschweig</div>
+  </footer>
+
+  <script>
+    // 1. Орбита из точек
+    const ring = document.getElementById('ring');
+    const dots = [];
+    for (let i = 0; i < 16; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.style.animationDelay = (i * 0.2) + 's';
+      ring.appendChild(dot);
+      dots.push(dot);
+    }
+    function placeDots() {
+      const r = ring.offsetWidth * 0.46;
+      dots.forEach((dot, i) => {
+        dot.style.transform = 'rotate(' + (i * 22.5) + 'deg) translateX(' + r + 'px)';
+      });
+    }
+    placeDots();
+    window.addEventListener('resize', placeDots);
+
+    // 2. Переключатель языков
+    const texts = {
+      de: {
+        hero_btn1: "Jetzt entdecken", hero_btn2: "Lieferung & Abholung",
+        catalog_title: "Die Welt des Bieres",
+        c_de: "Deutschland", c_ua: "Ukraine", c_be: "Belgien", c_cz: "Tschechien", c_jp: "Japan", c_mx: "Mexiko",
+        sorten: "Sorten", catalog_all: "Alle Länder",
+        steps_title: "So einfach geht's",
+        step1_t: "Wählen", step1_p: "Finde dein Bier aus aller Welt.",
+        step2_t: "Bestellen", step2_p: "In wenigen Klicks online bestellen.",
+        step3_t: "Genießen", step3_p: "Abholen, liefern lassen, genießen.",
+        about_title: "Mehr als Bier",
+        about_text: "ZAPFZONE ist mehr als nur ein Laden. Es ist ein Treffpunkt. Ein Ort, an dem die Welt zusammenkommt — in deinem Glas.",
+        about_btn: "Über uns",
+        loyalty_title: "Deine Stammkarte",
+        phone_btn: "Bestellen",
+        app_title: "Deine ZAPFZONE. Immer dabei.",
+        app_text: "Lade die App herunter und bestelle dein Lieblingsbier mit einem Klick. Exklusive Angebote nur in der App.",
+        app_soon: "Bald auf",
+        foot_tag: "Mitnehmen und genießen. Bier der Welt, mitten in Braunschweig.",
+        foot_menu: "Menü", foot_shop: "Shop", foot_contact: "Kontakt", foot_legal: "Rechtliches"
+      },
+      ua: {
+        hero_btn1: "Дізнатись більше", hero_btn2: "Доставка і самовивіз",
+        catalog_title: "Світ пива",
+        c_de: "Німеччина", c_ua: "Україна", c_be: "Бельгія", c_cz: "Чехія", c_jp: "Японія", c_mx: "Мексика",
+        sorten: "сортів", catalog_all: "Усі країни",
+        steps_title: "Це просто",
+        step1_t: "Обирай", step1_p: "Знайди своє пиво з усього світу.",
+        step2_t: "Замовляй", step2_p: "Оформи замовлення за кілька кліків.",
+        step3_t: "Насолоджуйся", step3_p: "Забери сам або замов доставку.",
+        about_title: "Більше, ніж пиво",
+        about_text: "ZAPFZONE — це не просто крамниця. Це місце зустрічей. Місце, де світ збирається — у твоєму келиху.",
+        about_btn: "Про нас",
+        loyalty_title: "Твоя картка постійного клієнта",
+        phone_btn: "Замовити",
+        app_title: "Твоя ZAPFZONE. Завжди з тобою.",
+        app_text: "Завантаж застосунок і замовляй улюблене пиво в один клік. Ексклюзивні пропозиції лише в застосунку.",
+        app_soon: "Скоро в",
+        foot_tag: "Mitnehmen und genießen. Пиво з усього світу в серці Брауншвейга.",
+        foot_menu: "Меню", foot_shop: "Магазин", foot_contact: "Контакти", foot_legal: "Правова інформація"
+      },
+      en: {
+        hero_btn1: "Discover now", hero_btn2: "Delivery & pickup",
+        catalog_title: "The World of Beer",
+        c_de: "Germany", c_ua: "Ukraine", c_be: "Belgium", c_cz: "Czechia", c_jp: "Japan", c_mx: "Mexico",
+        sorten: "varieties", catalog_all: "All countries",
+        steps_title: "This simple",
+        step1_t: "Choose", step1_p: "Find your beer from around the world.",
+        step2_t: "Order", step2_p: "Order online in a few clicks.",
+        step3_t: "Enjoy", step3_p: "Pick it up or get it delivered.",
+        about_title: "More than beer",
+        about_text: "ZAPFZONE is more than just a shop. It's a meeting place. A place where the world comes together — in your glass.",
+        about_btn: "About us",
+        loyalty_title: "Your loyalty card",
+        phone_btn: "Order",
+        app_title: "Your ZAPFZONE. Always with you.",
+        app_text: "Download the app and order your favourite beer in one tap. Exclusive offers only in the app.",
+        app_soon: "Coming soon on",
+        foot_tag: "Mitnehmen und genießen. World beer, right in the heart of Braunschweig.",
+        foot_menu: "Menu", foot_shop: "Shop", foot_contact: "Contact", foot_legal: "Legal"
+      }
+    };
+    function setLang(lang) {
+      document.documentElement.lang = (lang === 'ua') ? 'uk' : lang;
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        const key = el.getAttribute('data-i18n');
+        if (texts[lang][key]) el.textContent = texts[lang][key];
+      });
+      document.querySelectorAll('.lang a').forEach(function (a) {
+        a.classList.toggle('active', a.dataset.lang === lang);
+      });
+    }
+    document.querySelectorAll('.lang a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        setLang(a.dataset.lang);
+      });
+    });
+  </script>
 </body>
 </html>
