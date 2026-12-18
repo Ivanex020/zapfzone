@@ -75,6 +75,41 @@
     .lang a.active {
       color: #A855F7;
     }
+        .catalog {
+      padding: 100px 6vw;
+      text-align: center;
+    }
+    .catalog h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(28px, 4vw, 44px);
+      margin: 0 0 50px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto 50px;
+    }
+    .card {
+      padding: 40px 20px;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      transition: box-shadow 0.3s, border-color 0.3s;
+    }
+    .card:hover {
+      border-color: #A855F7;
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+    }
+    .card h3 {
+      font-family: 'Montserrat', sans-serif;
+      margin: 0 0 8px;
+    }
+    .card p {
+      margin: 0;
+      color: #A3A3A3;
+    }
   </style>
 </head>
 <body>
