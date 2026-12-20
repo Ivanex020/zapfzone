@@ -92,7 +92,7 @@
   function applyKiosk() {
     var k = st.kiosk; if (!k) return;
     if (!st.origKiosk) { st.origKiosk = k.KIOSK.slice(); st.origCatLabel = JSON.parse(JSON.stringify(k.CATLABEL)); }
-    var showPrices = !st.view.content || st.view.content.showPricesInKiosk !== false;
+    var showPrices = !!(st.view.content && st.view.content.showPricesInKiosk === true);
     var list = st.view.products.filter(function (p) { return !isBeerWorld(p); }).sort(function (a, b) { return (a.sort || 0) - (b.sort || 0); });
     list.forEach(function (p) {
       var key = catKey(p.category);
@@ -212,6 +212,7 @@
   function restoreAll() {
     if (!st.applied) return;
     restoreTr();
+    try { SITE.showPrices = false; SITE.couponsRedeemable = false; } catch (e) { /* ignore */ }
     if (st.origBeers) replaceArray(beers, st.origBeers);
     if (st.kiosk && st.origKiosk) { replaceArray(st.kiosk.KIOSK, st.origKiosk); Object.keys(st.kiosk.CATLABEL).forEach(function (k) { delete st.kiosk.CATLABEL[k]; }); Object.assign(st.kiosk.CATLABEL, st.origCatLabel); }
     Array.prototype.forEach.call(document.querySelectorAll("[data-zz], .zz-announce, #zz-note"), function (n) { n.remove(); });
@@ -226,6 +227,13 @@
     if (!st.doc) return false;
     st.view = ZS.forPlatform(st.doc, "website");
     restoreTr();
+    /* prices only once the admin marks them as real; wheel codes redeemable per admin setting */
+    try { SITE.showPrices = !!(st.view.content && st.view.content.showPricesInKiosk === true); } catch (e) { /* older site */ }
+    try {
+      var redeem = !!(st.doc.games && st.doc.games.wheel && st.doc.games.wheel.redeemable);
+      SITE.couponsRedeemable = redeem;
+      if (redeem) WEB_LANGS.forEach(function (l) { if (translations[l] && translations[l].wheelLegalOn) setTr(l, "wheelLegal", translations[l].wheelLegalOn); });
+    } catch (e) { /* older site */ }
     applyBeers(); applyKiosk(); applyTexts();
     st.applied = true;
     return true;
