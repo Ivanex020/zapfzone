@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ivanex020.github.io/zapfzone/sitemap.xml

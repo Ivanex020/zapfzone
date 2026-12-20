@@ -1,0 +1,21 @@
+{
+  "name": "ZAPFZONE",
+  "short_name": "ZAPFZONE",
+  "start_url": "/zapfzone/",
+  "scope": "/zapfzone/",
+  "display": "browser",
+  "background_color": "#09080D",
+  "theme_color": "#09080D",
+  "icons": [
+    {
+      "src": "/zapfzone/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/zapfzone/assets/icons/icon-282.png",
+      "sizes": "282x282",
+      "type": "image/png"
+    }
+  ]
+}
