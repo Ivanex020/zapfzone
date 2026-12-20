@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ZAPFZONE App öffnen</title>
+<meta name="theme-color" content="#09080D">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#09080D;color:#fff;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#c084fc}</style>
+<script src="../config.js"></script>
+</head>
+<body>
+<main>
+<p>Die ZAPFZONE App wird geöffnet …</p>
+<p><a id="go" href="https://ivanex020.github.io/zapfzone-app/">Falls nichts passiert: hier tippen</a></p>
+</main>
+<script>
+/* Smart link for the QR code: App Store on iOS, Google Play on Android (once configured), otherwise the web app.
+   The printed QR code always points here, so it never needs to change. */
+(function () {
+  var c = window.ZZ_CONFIG || {}, ua = navigator.userAgent || "";
+  var web = c.appUrl || "https://ivanex020.github.io/zapfzone-app/";
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  var target = (ios && c.appStore) || (android && c.googlePlay) || web;
+  document.getElementById("go").href = target;
+  location.replace(target);
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,34 @@
-# zapfzone
+# ZAPFZONE · Website
 
-## Control Center (демо)
+Официальный имиджевый сайт бренда: https://ivanex020.github.io/zapfzone/
+Приложение (магазин, аккаунт, Z-CLUB, Z-FINDER, игры) — отдельный проект: https://ivanex020.github.io/zapfzone-app/
 
-Опционально читает общие демо-данные из https://ivanex020.github.io/zapfzone-admin/ . Подробно: [docs/SHARED-DATA.md](docs/SHARED-DATA.md).
+**Сайт = бренд, презентация, маркетинг. Приложение = покупки, аккаунт, лояльность, AI, игры.**
+На сайте нет игр, регистрации, корзины и личного кабинета.
+
+## Страницы (DE по умолчанию, плюс /en/, /uk/, /ru/)
+Home · Über uns · Konzept · Sortiment · App · Z-CLUB · Z-FINDER · Standort · Kontakt · Impressum · Datenschutz
+
+## Реальные данные — только в `config.js`
+Адрес, часы работы, e-mail, телефон, соцсети, ссылки App Store / Google Play, статусы сервисов, данные для Impressum.
+Всё, что там `null`, на сайте не показывается. Файл можно править прямо на GitHub (иконка карандаша) — пересборка не нужна.
+
+- E-mail задан → появляется контактная форма (открывает почтовую программу посетителя, сайт сам ничего не отправляет).
+- Адрес + `geo` заданы → карта OpenStreetMap и кнопка маршрута.
+- Ссылки сторов заданы → кнопки App Store / Google Play на странице App, а QR-код через `/go/` сам ведёт iPhone в App Store, Android в Google Play, остальных — в веб-приложение.
+
+## QR-код
+`assets/img/qr-app.svg` ведёт на `https://ivanex020.github.io/zapfzone/go/`. Напечатанный код менять никогда не нужно: цель меняется в `config.js`.
+
+## Тексты и страницы
+HTML генерируется из `tools/content/{de,en,uk,ru}.mjs` командой `node tools/build.mjs` (Node 18+). Результат — обычные статические файлы, GitHub Pages ничего не собирает.
+
+## Связь с Control Center
+`zz-shared.js` (копия из `zapfzone-admin/shared/`) читает опубликованные данные админки: объявление «website-top» — полоса сверху, события и акции — блок «Neu in der Zone» на главной, соцсети — в контактах. E-mail берётся только из `config.js`. Без данных админки сайт работает как обычно. Подробно: [docs/SHARED-DATA.md](docs/SHARED-DATA.md).
+
+## Изображения
+- Иллюстрации товаров — собственные 3D-рендеры без реальных брендов (`tools/art/`). Когда будут настоящие фото киоска и товаров, их можно положить вместо `assets/img/cat-*.webp` и `hero-*.webp`.
+- Скриншоты приложения — реальные снимки веб-приложения (`tools/shots.mjs`), по 6 экранов на 4 языках. После обновлений приложения их стоит переснять.
+- Логотип используется только в оригинале (масштабирование без искажений).
+
+Шрифты (Space Grotesk, DM Sans, Manrope — SIL OFL) лежат локально, запросов к Google нет. Cookies и трекинга нет.
