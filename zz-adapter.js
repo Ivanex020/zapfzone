@@ -24,7 +24,20 @@
   var SEEN_KEY = (ZS ? ZS.NS : "zapfzone.shared.demo.v1") + ".web.seen";
   var st = { doc: null, view: null, kiosk: null, origBeers: null, origKiosk: null, origCatLabel: null, trBackup: {}, applied: false, contact: null };
 
-  function readDoc() { if (!ZS) return null; var r = ZS.read(); return r.doc && (r.status === "ok" || r.status === "migrated") ? r.doc : null; }
+  /* preview inside the Control Center shows the draft; everywhere else the newer of draft and published data */
+  function readDoc() {
+    if (!ZS) return null;
+    if (PREVIEW || !ZS.current) { var r = ZS.read(); return r.doc && (r.status === "ok" || r.status === "migrated") ? r.doc : null; }
+    return ZS.current();
+  }
+  /* published data: load on start, again every 5 minutes and when the screen becomes visible (kiosk) */
+  function watchLive() {
+    if (!ZS || !ZS.fetchLive || PREVIEW) return;
+    ZS.fetchLive();
+    setInterval(function () { ZS.fetchLive(); }, 5 * 60 * 1000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) ZS.fetchLive(); });
+  }
+
   function curLang() { try { return lang; } catch (e) { return "de"; } }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function tx(o, l) { if (!o) return ""; if (typeof o === "string") return o; l = l || curLang(); return o[l] || o.de || o.en || ""; }
@@ -261,6 +274,7 @@
     if (ZS) {
       var t = null;
       ZS.subscribe(function (msg) { if (msg && msg.type !== "doc") return; clearTimeout(t); t = setTimeout(function () { try { refresh(); } catch (e) { console.warn("ZAPFZONE adapter: refresh failed", e); } }, 60); });
+      watchLive();
     }
   });
 })();
