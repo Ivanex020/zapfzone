@@ -23,7 +23,7 @@ window.ZZ_CONFIG = {
   address: null,          /* z. B. { street: "Musterstraße 1", zip: "38100", city: "Braunschweig" } */
   geo: null,              /* z. B. { lat: 52.2647, lon: 10.5236 } → Karte (OpenStreetMap) */
   hours: null,            /* z. B. { de: "Mo–Sa 08:00–22:00", en: "Mon–Sat 8 am–10 pm", uk: "Пн–Сб 08:00–22:00", ru: "Пн–Сб 08:00–22:00" } */
-  openingDate: null,      /* z. B. { de: "Frühjahr 2027", en: "Spring 2027", uk: "Весна 2027", ru: "Весна 2027" } */
+  openingDate: { de: "30.03.2029", en: "30 March 2029", uk: "30.03.2029", ru: "30.03.2029" },  /* Ivan, Sprint-Brief 2026-12-20: geplante Eröffnung */
 
   /* Social Media – nur echte Profile */
   instagram: null,
