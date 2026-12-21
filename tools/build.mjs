@@ -14,7 +14,7 @@ const ORIGIN = "https://ivanex020.github.io";
 const BASE = "/zapfzone/";
 const APP = "https://ivanex020.github.io/zapfzone-app/";
 const LANGS = [de, en, uk, ru];
-const V = "20261220"; // cache-busting for CSS/JS
+const V = "20261221";
 const PAGES = [
   ["home", ""], ["about", "ueber-uns/"], ["concept", "konzept/"], ["range", "sortiment/"], ["app", "app/"],
   ["zclub", "z-club/"], ["zfinder", "z-finder/"], ["location", "standort/"], ["contact", "kontakt/"],
